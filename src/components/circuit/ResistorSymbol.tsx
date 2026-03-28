@@ -7,6 +7,7 @@ interface Props {
   highlighted?: boolean;
   voltage?: number;
   current?: number;
+  hideLabel?: boolean;
 }
 
 /**
@@ -23,6 +24,7 @@ export default function ResistorSymbol({
   highlighted = false,
   voltage,
   current,
+  hideLabel = false,
 }: Props) {
   // Zigzag path: 80px wide, ±10px amplitude
   const zigzag = [
@@ -59,9 +61,9 @@ export default function ResistorSymbol({
         fontSize={12}
         fontFamily="monospace"
         fontWeight="bold"
-        fill="#1e293b"
+        fill={hideLabel ? "#9333ea" : "#1e293b"}
       >
-        {label ?? `${resistance} أوم`}
+        {hideLabel ? "? أوم" : (label ?? `${resistance} أوم`)}
       </text>
 
       {/* Voltage across (shown below) */}

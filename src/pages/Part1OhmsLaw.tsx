@@ -43,6 +43,21 @@ export default function Part1OhmsLaw() {
   );
   const [quizScore, setQuizScore] = useState({ correct: 0, total: 0 });
 
+  const quizHiddenIds = useMemo(() => {
+    if (problem.questionType === "find-voltage") {
+      return new Set(problem.circuit.batteries.map((b) => b.id));
+    }
+    if (
+      problem.questionType === "find-resistance" &&
+      problem.targetComponentId
+    ) {
+      return new Set([problem.targetComponentId]);
+    }
+    return new Set<string>();
+  }, [problem]);
+
+  const quizShowCurrent = problem.questionType !== "find-current";
+
   const newProblem = useCallback(() => {
     const p = generatePart1Problem();
     setProblem(p);
@@ -212,7 +227,8 @@ export default function Part1OhmsLaw() {
                 circuit={problem.circuit}
                 solverResult={problemResult}
                 showValues={false}
-                showCurrent={false}
+                showCurrent={quizShowCurrent}
+                hiddenIds={quizHiddenIds}
               />
             </div>
             <AnswerInput

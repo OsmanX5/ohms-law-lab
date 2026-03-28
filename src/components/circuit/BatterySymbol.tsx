@@ -9,6 +9,7 @@ interface Props {
   terminalVoltage?: number;
   current?: number;
   showInternal?: boolean;
+  hideLabel?: boolean;
 }
 
 /**
@@ -27,6 +28,7 @@ export default function BatterySymbol({
   terminalVoltage,
   current,
   showInternal = false,
+  hideLabel = false,
 }: Props) {
   const strokeColor = highlighted ? "#ef4444" : "#334155";
   const showR = showInternal && internalResistance > 0;
@@ -165,9 +167,9 @@ export default function BatterySymbol({
         fontSize={12}
         fontFamily="monospace"
         fontWeight="bold"
-        fill="#1e293b"
+        fill={hideLabel ? "#9333ea" : "#1e293b"}
       >
-        {label ?? `${emf} فولت`}
+        {hideLabel ? "? فولت" : (label ?? `${emf} فولت`)}
       </text>
 
       {/* Terminal voltage */}

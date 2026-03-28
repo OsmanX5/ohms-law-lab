@@ -17,6 +17,7 @@ interface Props {
   showCurrent?: boolean;
   showInternal?: boolean;
   highlightedId?: string;
+  hiddenIds?: Set<string>;
   width?: number;
   height?: number;
 }
@@ -292,6 +293,7 @@ export default function CircuitCanvas({
   showCurrent = true,
   showInternal = false,
   highlightedId,
+  hiddenIds,
   width,
   height,
 }: Props) {
@@ -319,7 +321,7 @@ export default function CircuitCanvas({
         />
       ))}
 
-      {/* Current arrows on wires */}
+      {/* Current arrow on first wire */}
       {showCurrent && solverResult && layout.wires.length > 0 && (
         <CurrentArrow
           from={{ x: layout.wires[0].x1, y: layout.wires[0].y1 }}
@@ -343,6 +345,7 @@ export default function CircuitCanvas({
               terminalVoltage={showValues ? item.voltage : undefined}
               current={showValues ? item.current : undefined}
               showInternal={showInternal}
+              hideLabel={hiddenIds?.has(item.id)}
             />
           );
         }
@@ -357,6 +360,7 @@ export default function CircuitCanvas({
             highlighted={item.id === highlightedId}
             voltage={showValues ? item.voltage : undefined}
             current={showValues ? item.current : undefined}
+            hideLabel={hiddenIds?.has(item.id)}
           />
         );
       })}
